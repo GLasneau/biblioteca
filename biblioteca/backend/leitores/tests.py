@@ -1,3 +1,4 @@
+from django.contrib.auth.hashers import check_password
 from rest_framework import status
 from rest_framework.test import APITestCase
 from .models import Leitor
@@ -44,3 +45,20 @@ class LeitorCRUDTest(APITestCase):
         dados = {'nome': 'Outra', 'email': 'maria@email.com', 'senha': 'abc'}
         resposta = self.client.post('/api/leitores/', dados, format='json')
         self.assertEqual(resposta.status_code, status.HTTP_400_BAD_REQUEST)
+
+    def test_email_repetido_maiusculo(self):
+        dados = {'nome': 'Outra', 'email': 'MARIA@email.com', 'senha': 'abc'}
+        resposta = self.client.post('/api/leitores/', dados, format='json')
+        self.assertEqual(resposta.status_code, status.HTTP_400_BAD_REQUEST)
+
+    def test_put_mesmo_email(self):
+        dados = {'nome': 'Maria', 'email': 'maria@email.com', 'senha': 'nova'}
+        resposta = self.client.put(f'/api/leitores/{self.leitor.id}/', dados, format='json')
+        self.assertEqual(resposta.status_code, status.HTTP_200_OK)
+
+    def test_senha_salva_com_hash(self):
+        dados = {'nome': 'João', 'email': 'joao@email.com', 'senha': 'abc'}
+        resposta = self.client.post('/api/leitores/', dados, format='json')
+        leitor = Leitor.objects.get(id=resposta.data['id'])
+        self.assertNotEqual(leitor.senha, 'abc')
+        self.assertTrue(check_password('abc', leitor.senha))

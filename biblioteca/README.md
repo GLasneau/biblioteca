@@ -5,13 +5,13 @@ Feita com Django, Django REST Framework, PostgreSQL e Docker.
 
 ## Aluno
 
-- Nome completo: [Gabriel Lasneau]
-- Matrícula: [202420591]
+- Nome completo: Gabriel Lasneau
+- Matrícula: 202420591
 
 ## Links
 
 - GitHub: https://github.com/GLasneau/biblioteca
-- Docker Hub: https://hub.docker.com/r/[SEU_USUARIO]/biblioteca-web
+- Docker Hub: https://hub.docker.com/r/[lasneau]/biblioteca-web
 
 ## Como rodar o projeto
 

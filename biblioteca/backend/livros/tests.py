@@ -50,3 +50,18 @@ class LivroCRUDTest(APITestCase):
         resposta = self.client.post('/api/livros/', dados, format='json')
         self.assertEqual(resposta.status_code, status.HTTP_400_BAD_REQUEST)
         self.assertEqual(resposta.data['ano_publicacao'][0], 'Ano de publicação inválido.')
+
+    def test_genero_inexistente(self):
+        dados = {'titulo': 'X', 'autor': 'Y', 'genero': 'POESIA', 'ano_publicacao': 2000}
+        resposta = self.client.post('/api/livros/', dados, format='json')
+        self.assertEqual(resposta.status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertIn('genero', resposta.data)
+
+    def test_campo_faltando(self):
+        resposta = self.client.post('/api/livros/', {'titulo': 'Sem autor'}, format='json')
+        self.assertEqual(resposta.status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertIn('autor', resposta.data)
+
+    def test_put_incompleto(self):
+        resposta = self.client.put(f'/api/livros/{self.livro.id}/', {'titulo': 'Só título'}, format='json')
+        self.assertEqual(resposta.status_code, status.HTTP_400_BAD_REQUEST)

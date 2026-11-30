@@ -5,8 +5,8 @@ Feita com Django, Django REST Framework, PostgreSQL e Docker.
 
 ## Aluno
 
-- Nome completo: [NOME COMPLETO]
-- Matrícula: [MATRÍCULA]
+- Nome completo: [Gabriel Lasneau]
+- Matrícula: [202420591]
 
 ## Links
 

@@ -38,7 +38,28 @@ No Linux/Mac: `cp .env.example .env`
 docker compose up --build
 ```
 
-4. A API fica disponível em: http://localhost:8000/api/
+4. Em outro terminal, criar o login do Admin:
+
+```
+docker compose exec web python manage.py createsuperuser
+```
+
+5. Testar:
+
+- API: http://localhost:8000/api/livros/
+- Admin: http://localhost:8000/admin/
+
+6. Rodar os testes automáticos:
+
+```
+docker compose exec web python manage.py test
+```
+
+7. Quando terminar:
+
+```
+docker compose down
+```
 
 ## Rotas
 

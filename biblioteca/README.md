@@ -76,5 +76,5 @@ docker compose down
 ## Imagem no Docker Hub
 
 ```
-docker pull [lasneau]/biblioteca-web:v1
+docker pull lasneau/biblioteca-web:v1
 ```

@@ -75,6 +75,21 @@ docker compose down
 
 ## Imagem no Docker Hub
 
+A imagem da API está publicada em https://hub.docker.com/r/lasneau/biblioteca-web com as tags `v1` e `latest`.
+
+Para baixar:
+
 ```
 docker pull lasneau/biblioteca-web:v1
+```
+
+A imagem contém só a API. O banco PostgreSQL sobe pelo `docker-compose.yml`, por isso o jeito recomendado de rodar o projeto é o da seção "Como rodar o projeto".
+
+Como a imagem foi gerada e enviada:
+
+```
+docker build -t lasneau/biblioteca-web:v1 -t lasneau/biblioteca-web:latest ./backend
+docker login
+docker push lasneau/biblioteca-web:v1
+docker push lasneau/biblioteca-web:latest
 ```

@@ -11,7 +11,7 @@ Feita com Django, Django REST Framework, PostgreSQL e Docker.
 ## Links
 
 - GitHub: https://github.com/GLasneau/biblioteca
-- Docker Hub: https://hub.docker.com/r/[lasneau]/biblioteca-web
+- Docker Hub: https://hub.docker.com/r/lasneau/biblioteca-web
 
 ## Como rodar o projeto
 
@@ -76,5 +76,5 @@ docker compose down
 ## Imagem no Docker Hub
 
 ```
-docker pull [SEU_USUARIO]/biblioteca-web:v1
+docker pull [lasneau]/biblioteca-web:v1
 ```
